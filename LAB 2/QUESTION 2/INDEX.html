@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account</title>
+
+
+  <!-- Links the external CSS stylesheet (styles.css) stored in the same folder -->
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+
+
+<body>
+
+
+  <!-- Full-screen outer wrapper used to center the form card horizontally and vertically -->
+  <div class="page-wrapper">
+
+
+    <!-- Main white card container holding the header, form inputs, and footer -->
+    <div class="form-container">
+
+
+      <!-- Top gray header banner of the form -->
+      <div class="form-header">
+        <h2>Create Account</h2>
+      </div>
+
+
+      <!-- Main form body containing all user input rows -->
+      <form class="form-body">
+
+
+        <!-- ROW 1: First Name & Last Name (Two side-by-side columns) -->
+        <div class="row">
+
+          <!-- Left Column: Required First Name text box -->
+          <div class="col">
+            <label for="fname">First name *</label>
+            <input type="text" id="fname" placeholder="enter your first name" required>
+          </div>
+
+          <!-- Right Column: Optional Last Name text box -->
+          <div class="col">
+            <label for="lname">Last name</label>
+            <input type="text" id="lname" placeholder="enter your last name">
+          </div>
+
+        </div>
+
+
+        <!-- ROW 2: Email Address (Single full-width column) -->
+        <div class="row">
+
+          <!-- Full-width email input with built-in browser email format validation -->
+          <div class="col full">
+            <label for="email">Email*</label>
+            <input type="email" id="email" placeholder="enter your email" required>
+          </div>
+
+        </div>
+
+
+        <!-- ROW 3: Password & Confirm Password (Two side-by-side masked inputs) -->
+        <div class="row">
+
+          <!-- Left Column: Required Password input (hides typed characters) -->
+          <div class="col">
+            <label for="pwd">Password *</label>
+            <input type="password" id="pwd" placeholder="enter your password" required>
+          </div>
+
+          <!-- Right Column: Required Confirm Password input -->
+          <div class="col">
+            <label for="cpwd">Confirm Password *</label>
+            <input type="password" id="cpwd" placeholder="enter your password again" required>
+          </div>
+
+        </div>
+
+
+        <!-- ROW 4: Gender Radio Buttons & Hobbies Checkboxes -->
+        <div class="row">
+
+          <!-- Left Column: Radio buttons sharing name="gender" so only one option can be selected -->
+          <div class="col">
+            <label>Gender:</label>
+            <div class="inline-options">
+              <label><input type="radio" name="gender" value="male"> Male</label>
+              <label><input type="radio" name="gender" value="female"> Female</label>
+            </div>
+          </div>
+
+          <!-- Right Column: Checkboxes allowing multiple hobby selections at once -->
+          <div class="col">
+            <label>Hobbies</label>
+            <div class="inline-options">
+              <label><input type="checkbox" value="music"> Music</label>
+              <label><input type="checkbox" value="sports"> Sports</label>
+              <label><input type="checkbox" value="travel"> Travel</label>
+              <label><input type="checkbox" value="movies"> Movies</label>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ROW 5: Source of Income Dropdown & Interactive Income Range Slider -->
+        <div class="row">
+
+          <!-- Left Column: Dropdown menu (<select>) with four income source options -->
+          <div class="col">
+            <label for="income-source">Source of Income</label>
+            <select id="income-source">
+              <option value="employed">Employed</option>
+              <option value="self-employed">Self-Employed</option>
+              <option value="student">Student</option>
+              <option value="unemployed">Unemployed</option>
+            </select>
+          </div>
+
+          <!-- Right Column: Range slider (0 to 100) that live-updates the green '20K' badge via oninput -->
+          <div class="col">
+            <label for="income">Income</label>
+            <div class="range-wrapper">
+              <input type="range" id="income" min="0" max="100" value="20" oninput="incomeBadge.value = this.value + 'K'">
+              <output id="incomeBadge" class="badge">20K</output>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ROW 6: Profile Picture File Upload & Age Number Input -->
+        <div class="row">
+
+          <!-- Left Column: File picker button for uploading an image -->
+          <div class="col">
+            <label for="pic">Upload Profile Picture</label>
+            <input type="file" id="pic">
+          </div>
+
+          <!-- Right Column: Numeric input box defaulted to 18 with minimum value 1 -->
+          <div class="col">
+            <label for="age">Age</label>
+            <input type="number" id="age" value="18" min="1">
+          </div>
+
+        </div>
+
+
+        <!-- ROW 7: Multi-line Bio Textarea (Single full-width column) -->
+        <div class="row">
+
+          <!-- Expandable 4-row text box for entering a longer personal bio -->
+          <div class="col full">
+            <label for="bio">Bio</label>
+            <textarea id="bio" rows="4"></textarea>
+          </div>
+
+        </div>
+
+
+        <!-- Bottom gray footer bar containing the right-aligned 'Create' submit button -->
+        <div class="form-footer">
+          <button type="submit" class="create-btn">Create</button>
+        </div>
+
+
+      </form>
+    </div>
+  </div>
+
+
+</body>
+</html>

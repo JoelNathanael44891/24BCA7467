@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+
+  <!-- 1. EXTERNAL FONTS & ICONS -->
+  <!-- Imports the 'Poppins' font family in 4 weights (400=Regular, 500=Medium, 600=SemiBold, 700=Bold) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Imports Font Awesome 4.7 CSS so icon classes like 'fa-user-o' and 'fa-lock' render as icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+    /* ==========================================================================
+       2. GLOBAL RESET & FONT APPLICATION
+       ========================================================================== */
+    * {
+      /* Ensures padding and borders don't increase the declared width/height of boxes */
+      box-sizing: border-box;
+      /* Removes default browser margins and padding around headings, paragraphs, and body */
+      margin: 0;
+      padding: 0;
+      /* Applies the imported 'Poppins' Google Font to every text element on the page */
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ==========================================================================
+       3. FULL-PAGE GRADIENT BACKGROUND & CENTERING
+       ========================================================================== */
+    body {
+      /* Makes the body span at least 100% of the browser window height */
+      min-height: 100vh;
+      /* Flexbox turns the body into a layout container to center the white login box */
+      display: flex;
+      justify-content: center; /* Centers the card horizontally (left-to-right) */
+      align-items: center;     /* Centers the card vertically (top-to-bottom) */
+      /* Creates the diagonal cyan (#00dbde) to magenta (#fc00ff) background gradient */
+      background: linear-gradient(135deg, #00dbde 0%, #fc00ff 100%);
+    }
+
+    /* ==========================================================================
+       4. WHITE LOGIN CARD CONTAINER
+       ========================================================================== */
+    .login-card {
+      background: #ffffff;
+      width: 380px;                        /* Fixed card width */
+      padding: 45px 35px 35px;             /* Inner breathing room: 45px top, 35px sides/bottom */
+      border-radius: 10px;                 /* Rounds the four corners of the white card */
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* Subtle drop shadow to lift the card off the background */
+    }
+
+    /* "Login" Main Heading */
+    .login-card h2 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;    /* Bold weight from Google Fonts */
+      color: #333;         /* Dark charcoal text */
+      margin-bottom: 30px; /* Space below "Login" before the Username field */
+    }
+
+    /* ==========================================================================
+       5. INPUT FIELDS (USERNAME & PASSWORD)
+       ========================================================================== */
+    .input-group {
+      margin-bottom: 20px; /* Vertical spacing between Username block and Password block */
+    }
+
+    /* Small "Username" and "Password" text above the input lines */
+    .input-group label {
+      display: block;      /* Forces label onto its own line above the input */
+      font-size: 12px;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    /* Container holding the icon + text input + bottom border line */
+    .input-wrapper {
+      display: flex;                      /* Places icon and text box side-by-side */
+      align-items: center;                /* Vertically aligns icon with typed text */
+      border-bottom: 2px solid #e0e0e0;   /* Creates the light gray underline instead of a full 4-sided box */
+      padding-bottom: 8px;                /* Space between text and the bottom underline */
+    }
+
+    /* User and Lock icons inside the input lines */
+    .input-wrapper i {
+      color: #999;         /* Muted gray icon color */
+      margin-right: 10px;  /* Space between the icon and placeholder text */
+      font-size: 15px;
+    }
+
+    /* The actual typing area */
+    .input-wrapper input {
+      border: none;        /* Removes default browser box border */
+      outline: none;       /* Removes blue/black focus outline when clicked */
+      width: 100%;         /* Fills remaining horizontal width next to the icon */
+      font-size: 14px;
+      color: #333;
+    }
+
+    /* "Forgot password?" link aligned to the bottom-right of the password line */
+    .forgot-link {
+      display: block;      /* Needed so text-align: right works on an <a> tag */
+      text-align: right;
+      font-size: 11px;
+      color: #666;
+      text-decoration: none; /* Removes default link underline */
+      margin-top: 8px;
+    }
+
+    /* ==========================================================================
+       6. PILL-SHAPED GRADIENT LOGIN BUTTON
+       ========================================================================== */
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 25px; /* High radius rounds the left and right ends into a pill shape */
+      /* Horizontal (90deg) gradient matching the page background */
+      background: linear-gradient(90deg, #00dbde 0%, #fc00ff 100%);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px; /* Spreads out the letters in "LOGIN" slightly */
+      cursor: pointer;     /* Changes mouse arrow to a hand pointer on hover */
+      margin-top: 15px;
+    }
+
+    /* ==========================================================================
+       7. SOCIAL MEDIA CIRCULAR ICON BUTTONS
+       ========================================================================== */
+    .social-section {
+      text-align: center;
+      margin-top: 35px;
+    }
+
+    /* First "Or Sign Up Using" text */
+    .social-section p {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    /* Horizontal row holding the 3 social circles */
+    .social-icons {
+      display: flex;
+      justify-content: center; /* Centers the 3 circles as a group */
+      gap: 12px;               /* Even 12px space between each circle */
+    }
+
+    /* Turns each <a> link into a 38x38px circle with a centered white icon */
+    .social-icons a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;      /* 50% radius turns a square into a perfect circle */
+      display: flex;
+      justify-content: center; /* Centers icon horizontally inside the circle */
+      align-items: center;     /* Centers icon vertically inside the circle */
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    /* Brand background colors for each social circle */
+    .fb { background-color: #3b5998; } /* Facebook dark blue */
+    .tw { background-color: #1da1f2; } /* Twitter light blue */
+    .gp { background-color: #ea4335; } /* Google red */
+
+    /* ==========================================================================
+       8. BOTTOM SIGN UP FOOTER
+       ========================================================================== */
+    .signup-footer {
+      text-align: center;
+      margin-top: 60px;    /* Large top margin pushes this section down to the bottom of the card */
+    }
+
+    .signup-footer p {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    /* Bold "SIGN UP" link at the very bottom */
+    .signup-footer a {
+      font-size: 12px;
+      font-weight: 600;
+      color: #333;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main white card centered on the gradient screen -->
+  <div class="login-card">
+    <h2>Login</h2>
+
+    <!-- Form wrapper for user inputs and submit button -->
+    <form>
+      <!-- Username Section -->
+      <div class="input-group">
+        <label for="username">Username</label>
+        <div class="input-wrapper">
+          <!-- Font Awesome user outline icon -->
+          <i class="fa fa-user-o"></i>
+          <input type="text" id="username" placeholder="Type your username" required>
+        </div>
+      </div>
+
+      <!-- Password Section -->
+      <div class="input-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <!-- Font Awesome padlock icon -->
+          <i class="fa fa-lock"></i>
+          <input type="password" id="password" placeholder="Type your password" required>
+        </div>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <!-- Gradient Submit Button -->
+      <button type="submit" class="login-btn">LOGIN</button>
+    </form>
+
+    <!-- Middle Social Login Section -->
+    <div class="social-section">
+      <p>Or Sign Up Using</p>
+      <div class="social-icons">
+        <a href="#" class="fb"><i class="fa fa-facebook"></i></a>
+        <a href="#" class="tw"><i class="fa fa-twitter"></i></a>
+        <a href="#" class="gp"><i class="fa fa-google"></i></a>
+      </div>
+    </div>
+
+    <!-- Bottom Sign Up Section -->
+    <div class="signup-footer">
+      <p>Or Sign Up Using</p>
+      <a href="#">SIGN UP</a>
+    </div>
+  </div>
+
+</body>
+</html>
